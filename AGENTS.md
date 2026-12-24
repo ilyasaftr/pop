@@ -42,4 +42,6 @@ connections through pgx pin TLS 1.3 + pure MLKEM1024 CurvePreferences
 No signing, hashing, password, TOTP, or AEAD code exists in pop (audit
 2026-12-24: crypto/rand only, classical P-256 certs only in one test fixture
 for sslcert parsing, which is a test-only classical-CA exception like
-Postgres/Redis chain verification). FIPS pin GOFIPS140=v1.26.0 in CI.
+Postgres/Redis chain verification). FIPS pin GOFIPS140=v1.26.0 in CI. CockroachDB SSL is fail-closed broken
+until its server offers MLKEM1024 (Klawu does not deploy CockroachDB;
+crdbssl CI job removed documented).

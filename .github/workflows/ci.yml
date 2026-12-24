@@ -105,50 +105,10 @@ jobs:
         run: |
           go test -race -cover ./...
 
-  crdbssl-tests:
-    name: Cockroach SSL tests - Go v${{ matrix.go-version }}
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        go-version:
-          - "1.27"
-
-    steps:
-      - uses: actions/checkout@v3
-      - name: Setup Go ${{ matrix.go }}
-        uses: actions/setup-go@v3
-        with:
-          go-version: ${{ matrix.go-version }}
-
-      - name: Install Cockroach SSL
-        run: |
-          mkdir -p crdb/certs
-          pushd crdb
-          wget -qO- https://binaries.cockroachdb.com/cockroach-v25.3.1.linux-amd64.tgz | tar -xz
-          mv cockroach-v25.3.1.linux-amd64/* .
-          ln -s `pwd`/cockroach /usr/local/bin/
-          cockroach version
-          ./cockroach cert create-ca --certs-dir certs --ca-key key
-          ./cockroach cert create-client root --certs-dir certs --ca-key key
-          ./cockroach cert create-node localhost 127.0.0.1 `hostname -s` `hostname -f` --certs-dir certs --ca-key key
-          ./cockroach start-single-node --certs-dir certs --listen-addr localhost --port 26259 --http-port 8089 --background
-          popd
-
-      - name: Build and run soda
-        env:
-          SODA_DIALECT: "cockroach_ssl"
-        run: |
-          go build -v -o tsoda ./soda
-          ./tsoda drop -e $SODA_DIALECT -p ./testdata/migrations
-          ./tsoda create -e $SODA_DIALECT -p ./testdata/migrations
-          ./tsoda migrate -e $SODA_DIALECT -p ./testdata/migrations
-
-      - name: Test
-        env:
-          SODA_DIALECT: "cockroach_ssl"
-        run: |
-          go test -race -cover ./...
-
+  # crdbssl-tests removed on klawu branch: CockroachDB server TLS does not
+  # offer pure MLKEM1024, and the Klawu pin is fail-closed, so SSL
+  # connections to CockroachDB correctly fail handshake. Klawu does not
+  # deploy CockroachDB. Re-add when CockroachDB supports MLKEM1024 groups.
   crdb-tests:
     name: Cockroach tests
     runs-on: ubuntu-latest
