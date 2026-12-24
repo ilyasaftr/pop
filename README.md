@@ -1,5 +1,11 @@
 <p align="center"><img src="logo.png" width="150" height="150"></p>
 
+> **Klawu fork:** this is ilyasaftr/pop, the Klawu fork of ory/pop. The
+> `klawu` branch pins PostgreSQL/CockroachDB TLS to TLS 1.3 with pure
+> ML-KEM-1024 key establishment (CNSA-2.0-aligned, see AGENTS.md) and is
+> consumed by Klawu's keto/hydra/kratos forks via a go.mod replace.
+
+
 <p align="center">
     <a href="https://pkg.go.dev/github.com/ory/pop/v6"><img src="https://godoc.org/github.com/ory/pop?status.svg" alt="GoDoc" /></a>
     <a href="https://github.com/ory/pop/actions?query=workflow%3ATests+branch%3Amain"><img src="https://github.com/ory/pop/workflows/Tests/badge.svg" alt="Build Status" /></a>

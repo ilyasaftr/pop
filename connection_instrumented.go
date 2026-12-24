@@ -3,6 +3,7 @@ package pop
 import (
 	"cmp"
 	"context"
+	"database/sql"
 	"fmt"
 	"strings"
 
@@ -38,7 +39,11 @@ func openPotentiallyInstrumentedConnection(ctx context.Context, c dialect, dsn s
 	)
 	// If "pool_min_conns" is set in the DSN, it means that we use the pgx pool feature flag.
 	if c.Details().AllowMinPool && strings.Contains(dsn, "pool_min_conns=") && (CanonicalDialect(driver) == nameCockroach || CanonicalDialect(driver) == namePostgreSQL) {
-		pool, err := pgxpool.New(ctx, dsn)
+		poolConf, err := parseKlawuPGPoolConfig(dsn)
+		if err != nil {
+			return nil, nil, err
+		}
+		pool, err := pgxpool.NewWithConfig(ctx, poolConf)
 		if err != nil {
 			return nil, nil, err
 		}
@@ -52,9 +57,23 @@ func openPotentiallyInstrumentedConnection(ctx context.Context, c dialect, dsn s
 		con.SetMaxIdleConns(0) // important: see documentation for pgxstdlib.GetPoolConnector
 		return sqlx.NewDb(con, driver), pool, nil
 	} else {
-		con, err := otelsql.Open(driver, dsn, otelopts...)
-		if err != nil {
-			return nil, nil, fmt.Errorf("could not open database connection: %w", err)
+		var con *sql.DB
+		if CanonicalDialect(driver) == nameCockroach || CanonicalDialect(driver) == namePostgreSQL {
+			// Klawu: parse the DSN ourselves so TLS key establishment can
+			// be pinned to pure MLKEM1024 (see tls_postgres.go). The
+			// connector still reports the pgx driver to sqlx via
+			// sqlx.NewDb below, so bind-type detection is unchanged.
+			conf, err := parseKlawuPGConfig(dsn)
+			if err != nil {
+				return nil, nil, fmt.Errorf("could not parse database connection: %w", err)
+			}
+			con = otelsql.OpenDB(pgxstdlib.GetConnector(*conf), otelopts...)
+		} else {
+			c, err := otelsql.Open(driver, dsn, otelopts...)
+			if err != nil {
+				return nil, nil, fmt.Errorf("could not open database connection: %w", err)
+			}
+			con = c
 		}
 
 		details := c.Details()
