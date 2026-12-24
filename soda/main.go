@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/ory/pop/v6/soda/cmd"
+	"github.com/ilyasaftr/pop/v6/soda/cmd"
 )
 
 func main() {

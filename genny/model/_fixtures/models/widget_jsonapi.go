@@ -9,7 +9,7 @@ import (
 	"github.com/gobuffalo/validate/v3/validators"
 	"github.com/gofrs/uuid"
 	"github.com/google/jsonapi"
-	"github.com/ory/pop/v6"
+	"github.com/ilyasaftr/pop/v6"
 )
 
 // Widget is used by pop to map your widgets database table to your go code.

@@ -7,9 +7,9 @@ import (
 	"github.com/gobuffalo/attrs"
 	"github.com/gobuffalo/genny/v2"
 	"github.com/gobuffalo/logger"
-	"github.com/ory/pop/v6"
-	"github.com/ory/pop/v6/genny/fizz/cempty"
-	"github.com/ory/pop/v6/genny/fizz/ctable"
+	"github.com/ilyasaftr/pop/v6"
+	"github.com/ilyasaftr/pop/v6/genny/fizz/cempty"
+	"github.com/ilyasaftr/pop/v6/genny/fizz/ctable"
 	"github.com/spf13/cobra"
 )
 

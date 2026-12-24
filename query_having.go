@@ -1,6 +1,6 @@
 package pop
 
-import "github.com/ory/pop/v6/logging"
+import "github.com/ilyasaftr/pop/v6/logging"
 
 // Having will append a HAVING clause to the query
 func (q *Query) Having(condition string, args ...interface{}) *Query {

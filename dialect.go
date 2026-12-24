@@ -4,7 +4,7 @@ import (
 	"io"
 
 	"github.com/gobuffalo/fizz"
-	"github.com/ory/pop/v6/columns"
+	"github.com/ilyasaftr/pop/v6/columns"
 )
 
 type crudable interface {

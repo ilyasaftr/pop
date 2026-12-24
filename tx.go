@@ -7,7 +7,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/jmoiron/sqlx"
-	"github.com/ory/pop/v6/internal/randx"
+	"github.com/ilyasaftr/pop/v6/internal/randx"
 )
 
 // Tx stores a transaction with an ID to keep track.

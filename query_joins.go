@@ -1,7 +1,7 @@
 package pop
 
 import (
-	"github.com/ory/pop/v6/logging"
+	"github.com/ilyasaftr/pop/v6/logging"
 )
 
 // Join will append a JOIN clause to the query

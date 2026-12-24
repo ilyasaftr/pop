@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/ory/pop/v6/fix"
+	"github.com/ilyasaftr/pop/v6/fix"
 	"github.com/spf13/cobra"
 )
 

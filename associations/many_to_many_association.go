@@ -7,7 +7,7 @@ import (
 
 	"github.com/gobuffalo/flect"
 	"github.com/gofrs/uuid"
-	"github.com/ory/pop/v6/internal/defaults"
+	"github.com/ilyasaftr/pop/v6/internal/defaults"
 )
 
 type manyToManyAssociation struct {

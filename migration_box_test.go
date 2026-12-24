@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/ory/pop/v6/logging"
+	"github.com/ilyasaftr/pop/v6/logging"
 	"github.com/stretchr/testify/require"
 )
 

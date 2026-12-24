@@ -9,8 +9,8 @@ import (
 	"github.com/gobuffalo/flect"
 	"github.com/jmoiron/sqlx"
 	"github.com/jmoiron/sqlx/reflectx"
-	"github.com/ory/pop/v6/internal/defaults"
-	"github.com/ory/pop/v6/logging"
+	"github.com/ilyasaftr/pop/v6/internal/defaults"
+	"github.com/ilyasaftr/pop/v6/logging"
 )
 
 var validFieldRegexp = regexp.MustCompile(`^(([a-zA-Z0-9]*)(\.[a-zA-Z0-9]+)?)+$`)

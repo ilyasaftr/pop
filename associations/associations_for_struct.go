@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/ory/pop/v6/columns"
+	"github.com/ilyasaftr/pop/v6/columns"
 )
 
 // If a field match with the regexp, it will be considered as a valid field definition.

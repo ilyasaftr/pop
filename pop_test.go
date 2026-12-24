@@ -10,7 +10,7 @@ import (
 	"github.com/gobuffalo/validate/v3"
 	"github.com/gobuffalo/validate/v3/validators"
 	"github.com/gofrs/uuid"
-	"github.com/ory/pop/v6/logging"
+	"github.com/ilyasaftr/pop/v6/logging"
 	"github.com/stretchr/testify/suite"
 )
 

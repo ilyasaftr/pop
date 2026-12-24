@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/ory/pop/v6"
+	"github.com/ilyasaftr/pop/v6"
 	"github.com/spf13/cobra"
 )
 

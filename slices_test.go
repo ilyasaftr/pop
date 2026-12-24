@@ -3,7 +3,7 @@ package pop
 import (
 	"time"
 
-	"github.com/ory/pop/v6/slices"
+	"github.com/ilyasaftr/pop/v6/slices"
 )
 
 type Cake struct {

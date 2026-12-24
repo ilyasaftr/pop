@@ -13,8 +13,8 @@ import (
 
 	"github.com/gofrs/uuid"
 	"github.com/jmoiron/sqlx"
-	"github.com/ory/pop/v6/columns"
-	"github.com/ory/pop/v6/logging"
+	"github.com/ilyasaftr/pop/v6/columns"
+	"github.com/ilyasaftr/pop/v6/logging"
 )
 
 func init() {

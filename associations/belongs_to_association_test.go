@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/gofrs/uuid"
-	"github.com/ory/pop/v6/associations"
+	"github.com/ilyasaftr/pop/v6/associations"
 	"github.com/stretchr/testify/require"
 )
 

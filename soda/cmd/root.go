@@ -5,8 +5,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/ory/pop/v6"
-	"github.com/ory/pop/v6/internal/defaults"
+	"github.com/ilyasaftr/pop/v6"
+	"github.com/ilyasaftr/pop/v6/internal/defaults"
 	"github.com/spf13/cobra"
 )
 

@@ -10,9 +10,9 @@ import (
 	"github.com/gobuffalo/genny/v2"
 	"github.com/gobuffalo/genny/v2/gogen"
 	"github.com/gobuffalo/logger"
-	"github.com/ory/pop/v6"
-	"github.com/ory/pop/v6/genny/fizz/ctable"
-	gmodel "github.com/ory/pop/v6/genny/model"
+	"github.com/ilyasaftr/pop/v6"
+	"github.com/ilyasaftr/pop/v6/genny/fizz/ctable"
+	gmodel "github.com/ilyasaftr/pop/v6/genny/model"
 	"github.com/spf13/cobra"
 )
 

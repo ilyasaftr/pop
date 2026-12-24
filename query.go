@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/ory/pop/v6/logging"
+	"github.com/ilyasaftr/pop/v6/logging"
 )
 
 type operation string

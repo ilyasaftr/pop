@@ -8,9 +8,9 @@ import (
 	"strings"
 
 	"github.com/gobuffalo/genny/v2"
-	"github.com/ory/pop/v6"
-	"github.com/ory/pop/v6/genny/config"
-	"github.com/ory/pop/v6/internal/defaults"
+	"github.com/ilyasaftr/pop/v6"
+	"github.com/ilyasaftr/pop/v6/genny/config"
+	"github.com/ilyasaftr/pop/v6/internal/defaults"
 	"github.com/spf13/cobra"
 )
 

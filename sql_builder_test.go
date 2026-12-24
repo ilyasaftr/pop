@@ -20,32 +20,32 @@ func TestCacheKey(t *testing.T) {
 	}{{
 		name:   "struct value",
 		val:    v{},
-		want:   "github.com/ory/pop/v6.v",
+		want:   "github.com/ilyasaftr/pop/v6.v",
 		wantOK: true,
 	}, {
 		name:   "struct pointer",
 		val:    &v{},
-		want:   "github.com/ory/pop/v6.v",
+		want:   "github.com/ilyasaftr/pop/v6.v",
 		wantOK: true,
 	}, {
 		name:   "vptr",
 		val:    vptr(nil),
-		want:   "github.com/ory/pop/v6.v",
+		want:   "github.com/ilyasaftr/pop/v6.v",
 		wantOK: true,
 	}, {
 		name:   "slice of struct values",
 		val:    vv{},
-		want:   "github.com/ory/pop/v6.v",
+		want:   "github.com/ilyasaftr/pop/v6.v",
 		wantOK: true,
 	}, {
 		name:   "slice of struct pointers",
 		val:    vvptr{},
-		want:   "github.com/ory/pop/v6.v",
+		want:   "github.com/ilyasaftr/pop/v6.v",
 		wantOK: true,
 	}, {
 		name:   "slice of struct pointer nil",
 		val:    vvptr{nil},
-		want:   "github.com/ory/pop/v6.v",
+		want:   "github.com/ilyasaftr/pop/v6.v",
 		wantOK: true,
 	}, {
 		name: "string",
