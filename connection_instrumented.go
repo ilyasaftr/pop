@@ -39,7 +39,7 @@ func openPotentiallyInstrumentedConnection(ctx context.Context, c dialect, dsn s
 	)
 	// If "pool_min_conns" is set in the DSN, it means that we use the pgx pool feature flag.
 	if c.Details().AllowMinPool && strings.Contains(dsn, "pool_min_conns=") && (CanonicalDialect(driver) == nameCockroach || CanonicalDialect(driver) == namePostgreSQL) {
-		poolConf, err := parseKlawuPGPoolConfig(dsn)
+		poolConf, err := parseKlawuPGPoolConfig(dsn, c.Details().PGXPoolConfigModifier)
 		if err != nil {
 			return nil, nil, err
 		}
