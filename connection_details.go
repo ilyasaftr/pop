@@ -12,6 +12,7 @@ import (
 
 	"github.com/ilyasaftr/pop/v6/internal/defaults"
 	"github.com/ilyasaftr/pop/v6/logging"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"go.opentelemetry.io/otel/trace"
 )
 
@@ -57,6 +58,15 @@ type ConnectionDetails struct {
 	TracerProvider trace.TracerProvider
 	// AllowMinPool enables min pool enforcement.
 	AllowMinPool bool
+	// PGXPoolConfigModifier, if set, is called with the configuration parsed
+	// from the URL before the pgxpool connection pool is created, for example
+	// to install a pgxpool.AcquireTracer. It is only called when the pgxpool
+	// connection pool is used (see AllowMinPool).
+	//
+	// Klawu: the modifier runs before the TLS 1.3 + pure MLKEM1024 pin is
+	// re-applied (see tls_postgres.go), so it cannot weaken key
+	// establishment or reintroduce a plaintext fallback.
+	PGXPoolConfigModifier func(*pgxpool.Config)
 }
 
 var dialectX = regexp.MustCompile(`\S+://`)

@@ -1,7 +1,9 @@
 package pop
 
 import (
+	"context"
 	"crypto/tls"
+	"errors"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -53,11 +55,44 @@ func parseKlawuPGConfig(dsn string) (*pgx.ConnConfig, error) {
 	return conf, nil
 }
 
-func parseKlawuPGPoolConfig(dsn string) (*pgxpool.Config, error) {
+// parseKlawuPGPoolConfig parses the pool config, runs the caller's
+// PGXPoolConfigModifier (upstream ory/pop PR #23), and only then pins TLS.
+// The pin is applied last and unconditionally so a modifier cannot undo it:
+// it cannot weaken CurvePreferences/MinVersion, nil out a TLS config the DSN
+// asked for, or add a plaintext fallback. A BeforeConnect hook installed by
+// the modifier is wrapped so the pin is re-applied after the hook runs, at
+// connect time as well.
+func parseKlawuPGPoolConfig(dsn string, modify func(*pgxpool.Config)) (*pgxpool.Config, error) {
 	conf, err := pgxpool.ParseConfig(dsn)
 	if err != nil {
 		return nil, err
 	}
+	var savedTLS *tls.Config
+	if conf.ConnConfig != nil {
+		savedTLS = pinKlawuTLS(conf.ConnConfig.TLSConfig)
+	}
+	if modify != nil {
+		modify(conf)
+	}
+	if conf.ConnConfig == nil {
+		return nil, errors.New("pop: PGXPoolConfigModifier removed the connection config")
+	}
+	if savedTLS != nil && conf.ConnConfig.TLSConfig == nil {
+		// Fail closed: a TLS primary from the DSN stays TLS.
+		conf.ConnConfig.TLSConfig = savedTLS
+	}
 	pinKlawuConnConfig(conf.ConnConfig)
+	if hook := conf.BeforeConnect; hook != nil {
+		conf.BeforeConnect = func(ctx context.Context, cc *pgx.ConnConfig) error {
+			if err := hook(ctx, cc); err != nil {
+				return err
+			}
+			if savedTLS != nil && cc.TLSConfig == nil {
+				cc.TLSConfig = savedTLS
+			}
+			pinKlawuConnConfig(cc)
+			return nil
+		}
+	}
 	return conf, nil
 }
